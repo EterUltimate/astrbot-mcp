@@ -1,0 +1,31 @@
+# AstrBot MCP Server Configuration
+name: astrbot-mcp
+description: MCP server for AstrBot plugin development
+version: 1.0.0
+
+# Server settings
+server:
+  transport: stdio  # stdio or sse
+
+# Document references path - points to the skill-astrbot-dev references directory.
+# Can be:
+#   - A relative path (resolved from this config file's directory)
+#   - An absolute path
+#   - The special value "builtin" to use the bundled references (if packaged)
+#
+# By default, looks for the AstrBot-Skill repo cloned alongside this repo.
+docs:
+  base_path: ../AstrBot-Skill/skill-astrbot-dev/references
+
+# Hook inventory generator
+hooks:
+  # Path to the generate_hook_inventory.py script in the AstrBot-Skill repo
+  generator_script: ../AstrBot-Skill/scripts/generate_hook_inventory.py
+  # Output path for generated hook inventory
+  output_path: ../AstrBot-Skill/skill-astrbot-dev/.tmp/hook_inventory
+
+# Optional: SSE transport settings
+sse:
+  host: localhost
+  port: 3000
+  path: /mcp
